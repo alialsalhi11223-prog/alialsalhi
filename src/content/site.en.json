@@ -1,0 +1,224 @@
+{
+  "meta": {
+    "siteTitle": "Ali Alsalhi — Business Development",
+    "siteDescription": "Ali Alsalhi, Business Development at Muhr Holding. An independent professional presence showcasing experience, projects and case studies in business development and support for small and growing ventures.",
+    "ogImage": "/images/og-cover.jpg"
+  },
+  "person": {
+    "nameAr": "علي الصالحي",
+    "nameEn": "Ali Alsalhi",
+    "handle": "@alialsalhi",
+    "role": "Business Development",
+    "roleAr": "تطوير الأعمال",
+    "company": "محر القابضة",
+    "companyEn": "Muhr Holding",
+    "country": "Saudi Arabia"
+  },
+  "social": {
+    "email": "",
+    "linkedin": "",
+    "tiktok": "",
+    "instagram": "",
+    "whatsapp": ""
+  },
+  "hero": {
+    "eyebrow": "Business Development",
+    "headline": "Turning Business Challenges into Growth Opportunities.",
+    "ctaPrimary": "Explore My Work",
+    "ctaSecondary": "Get in Touch"
+  },
+  "about": {
+    "title": "About Me",
+    "paragraphs": [
+      "I'm Ali Alsalhi, working in business development at Muhr Holding, where I study commercial opportunities, support project development, and analyze the challenges business owners face.",
+      "Through my involvement in a number of commercial projects — alongside my own experience running independent ventures — I've developed a strong interest in understanding what small and growing businesses actually need, and in building practical solutions that fit their goals and resources.",
+      "I believe business development isn't just about increasing sales. It starts with understanding the project, identifying its real challenges, and laying out clear steps toward growth and sustainability."
+    ]
+  },
+  "experience": {
+    "title": "Professional Experience",
+    "company": "Muhr Holding — محر القابضة",
+    "field": "Business Development",
+    "startDate": "",
+    "tasks": [
+      "Studying commercial opportunities",
+      "Contributing to development plans for new and existing projects",
+      "Studying markets and commercial locations",
+      "Preparing strategies to target commercial segments",
+      "Contributing to restaurant opening plans",
+      "Developing proposals to improve the customer experience",
+      "Preparing development proposals and presentations",
+      "Analyzing commercial challenges and proposing solutions",
+      "Contributing to the development of service-quality evaluation mechanisms"
+    ]
+  },
+  "entrepreneurial": {
+    "title": "Entrepreneurial Journey",
+    "quote": "Not every venture succeeds, but every experience can teach us something.",
+    "ventures": [
+      {
+        "title": "Clothing Retail",
+        "description": "Ran an independent venture in clothing and physical retail products."
+      },
+      {
+        "title": "Digital Products",
+        "description": "Ran an independent venture selling digital products and code assets."
+      }
+    ],
+    "note": "Neither venture lasted or reached the success I was aiming for — they're shared here as part of my professional journey and my understanding of the challenges small-business owners face."
+  },
+  "projects": {
+    "title": "Selected Projects",
+    "items": [
+      {
+        "slug": "restaurant-opening-strategy",
+        "published": false,
+        "category": "Restaurant Development",
+        "name": "Restaurant Opening Strategy",
+        "summary": "Contributed to a phased, three-stage opening plan.",
+        "challenge": "",
+        "role": "",
+        "methodology": [
+          "Soft opening for family and friends",
+          "Limited opening for neighborhood residents",
+          "Full public opening",
+          "Planning the transition into the marketing campaign after the opening phases"
+        ],
+        "outcome": "",
+        "status": "Draft — under review before publishing",
+        "lessons": ""
+      },
+      {
+        "slug": "commercial-market-development",
+        "published": false,
+        "category": "Commercial Development",
+        "name": "Specialized Commercial Market Development",
+        "summary": "Studied opportunities for developing the market.",
+        "challenge": "",
+        "role": "",
+        "methodology": [
+          "Identifying target commercial segments",
+          "Preparing concepts to attract tenants",
+          "Studying opportunities and challenges"
+        ],
+        "outcome": "",
+        "status": "Draft — under review before publishing",
+        "lessons": ""
+      },
+      {
+        "slug": "fish-market-experience",
+        "published": false,
+        "category": "Customer Experience & Concept Development",
+        "name": "Fish Market Visitor Experience",
+        "summary": "Contributed to a concept for developing the visitor experience.",
+        "challenge": "",
+        "role": "",
+        "methodology": [
+          "Integrating commercial activities with interactive experiences",
+          "Mapping the customer journey within the project",
+          "Preparing development proposals"
+        ],
+        "outcome": "",
+        "status": "Draft — under review before publishing",
+        "lessons": ""
+      },
+      {
+        "slug": "restaurant-quality-system",
+        "published": false,
+        "category": "Quality & Customer Experience",
+        "name": "Restaurant Quality Evaluation System",
+        "summary": "Prepared a mystery-shopper evaluation concept for restaurants.",
+        "challenge": "",
+        "role": "",
+        "methodology": [
+          "Evaluating food quality",
+          "Evaluating service and cleanliness",
+          "Preparing evaluation and follow-up forms",
+          "Developing a concept to digitize the evaluation process"
+        ],
+        "outcome": "",
+        "status": "Draft — under review before publishing",
+        "lessons": ""
+      },
+      {
+        "slug": "tenant-targeting-strategy",
+        "published": false,
+        "category": "Market Analysis & Tenant Targeting",
+        "name": "Tenant Targeting Strategy",
+        "summary": "Classified commercial segments and identified target tenants.",
+        "challenge": "",
+        "role": "",
+        "methodology": [
+          "Studying the needs of different segments",
+          "Preparing outreach and development proposals"
+        ],
+        "outcome": "",
+        "status": "Draft — under review before publishing",
+        "lessons": ""
+      }
+    ]
+  },
+  "expertise": {
+    "title": "Areas of Expertise",
+    "items": [
+      { "number": "01", "name": "Business Development", "description": "Developing businesses and studying growth opportunities." },
+      { "number": "02", "name": "Market & Competitor Analysis", "description": "Studying the market, competitors, and target segments." },
+      { "number": "03", "name": "Business Planning", "description": "Preparing development plans and proposals." },
+      { "number": "04", "name": "Customer Experience", "description": "Analyzing the customer experience and identifying improvements." },
+      { "number": "05", "name": "Commercial Development", "description": "Studying commercial opportunities, locations, and concepts." },
+      { "number": "06", "name": "Operational Improvement", "description": "Studying operational challenges and proposing improvements." }
+    ]
+  },
+  "howICanHelp": {
+    "enabled": true,
+    "pricingEnabled": false,
+    "title": "How I Can Help",
+    "audience": [
+      "Small business owners",
+      "E-commerce stores",
+      "Restaurants and cafes",
+      "Startups",
+      "People with business ideas"
+    ],
+    "support": [
+      "Analyzing a project's current situation",
+      "Studying competitors",
+      "Identifying development opportunities",
+      "Preparing project opening plans",
+      "Preparing time-bound development plans",
+      "Improving the customer experience",
+      "Identifying challenges and proposing practical solutions",
+      "Preparing follow-up tools and templates"
+    ]
+  },
+  "approach": {
+    "title": "My Approach",
+    "steps": [
+      { "number": "01", "name": "Understand", "description": "Understanding the project, its goals, and the challenges it faces." },
+      { "number": "02", "name": "Analyze", "description": "Analyzing the current situation, the market, and competitors." },
+      { "number": "03", "name": "Plan", "description": "Setting priorities and preparing a clear development plan." },
+      { "number": "04", "name": "Improve", "description": "Following up on execution and reviewing results and improvement opportunities." }
+    ]
+  },
+  "insights": {
+    "enabled": false,
+    "title": "Insights & Content",
+    "topics": [
+      "Why high sales don't mean a project is profitable",
+      "How to study your competitors",
+      "How to develop a small business",
+      "Common business mistakes",
+      "Analyzing business models",
+      "The customer experience",
+      "Project opening strategies"
+    ],
+    "posts": []
+  },
+  "contact": {
+    "title": "Let's Talk Business",
+    "inquiryTypes": ["Project consultation", "Collaboration", "Job opportunity", "Other"]
+  },
+  "footer": {
+    "wordmark": "alialsalhi"
+  }
+}

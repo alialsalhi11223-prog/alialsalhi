@@ -1,0 +1,23 @@
+---
+import { type Lang } from '../../i18n/ui';
+import { getContent } from '../../lib/content';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const content = getContent(lang);
+---
+
+<section class="relative mx-auto max-w-6xl overflow-hidden px-6 py-24 md:px-10 md:py-32">
+  <div class="glow-orb -z-10 start-[-8%] bottom-0 h-80 w-80"></div>
+  <h2 data-reveal class="relative font-display text-4xl font-extrabold md:text-5xl">{content.approach.title}</h2>
+
+  <div data-reveal="stagger" class="relative mt-12 grid grid-cols-1 gap-5 md:grid-cols-4">
+    {content.approach.steps.map((step) => (
+      <div class="surface-card flex flex-col gap-3 p-6">
+        <span class="text-gradient font-display text-6xl font-extrabold leading-none">{step.number}</span>
+        <h3 class="font-display text-lg font-bold">{step.name}</h3>
+        <p class="text-sm leading-relaxed text-ink/70">{step.description}</p>
+      </div>
+    ))}
+  </div>
+</section>

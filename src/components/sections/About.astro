@@ -1,0 +1,22 @@
+---
+import { type Lang } from '../../i18n/ui';
+import { getContent } from '../../lib/content';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const content = getContent(lang);
+---
+
+<section id="about" class="mx-auto max-w-4xl scroll-mt-24 px-6 py-24 md:px-10 md:py-32">
+  <h2 data-reveal class="font-display text-4xl font-extrabold md:text-5xl">{content.about.title}</h2>
+  <div class="relative mt-10 ps-8">
+    <span class="absolute inset-y-0 start-0 w-[3px] bg-accent" aria-hidden="true"></span>
+    <div class="flex flex-col gap-7">
+      {content.about.paragraphs.map((p, i) => (
+        <p data-reveal style={`--reveal-delay:${i * 90}ms`} class="text-balance text-xl leading-relaxed text-ink/85 md:text-2xl">
+          {p}
+        </p>
+      ))}
+    </div>
+  </div>
+</section>

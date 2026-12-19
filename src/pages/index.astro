@@ -1,0 +1,28 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Hero from '../components/sections/Hero.astro';
+import About from '../components/sections/About.astro';
+import Experience from '../components/sections/Experience.astro';
+import Entrepreneurial from '../components/sections/Entrepreneurial.astro';
+import Projects from '../components/sections/Projects.astro';
+import Expertise from '../components/sections/Expertise.astro';
+import HowICanHelp from '../components/sections/HowICanHelp.astro';
+import Approach from '../components/sections/Approach.astro';
+import Insights from '../components/sections/Insights.astro';
+import Contact from '../components/sections/Contact.astro';
+
+const lang = 'ar' as const;
+---
+
+<BaseLayout altPath="/">
+  <Hero lang={lang} />
+  <About lang={lang} />
+  <Experience lang={lang} />
+  <Entrepreneurial lang={lang} />
+  <Projects lang={lang} />
+  <Expertise lang={lang} />
+  <HowICanHelp lang={lang} />
+  <Approach lang={lang} />
+  <Insights lang={lang} />
+  <Contact lang={lang} />
+</BaseLayout>

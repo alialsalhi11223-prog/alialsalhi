@@ -1,0 +1,25 @@
+---
+import { type Lang } from '../../i18n/ui';
+import { getContent } from '../../lib/content';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const content = getContent(lang);
+const insights = content.insights;
+// Hidden automatically until the first real post/content item is added.
+const shouldShow = insights.enabled && insights.posts.length > 0;
+---
+
+{shouldShow && (
+  <section class="mx-auto max-w-6xl px-6 py-24 md:px-10 md:py-32">
+    <h2 data-reveal class="font-display text-4xl font-extrabold md:text-5xl">{insights.title}</h2>
+    <div data-reveal="stagger" class="mt-10 grid grid-cols-1 gap-6 md:grid-cols-3">
+      {insights.posts.map((post: any) => (
+        <article class="surface-card p-5">
+          <h3 class="font-display text-lg">{post.title}</h3>
+          <p class="mt-2 text-sm text-ink/75">{post.summary}</p>
+        </article>
+      ))}
+    </div>
+  </section>
+)}

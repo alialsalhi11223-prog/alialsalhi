@@ -1,0 +1,26 @@
+---
+interface Props {
+  label: string;
+  aspect?: string; // tailwind aspect-ratio class, e.g. "aspect-[4/5]"
+  class?: string;
+}
+
+const { label, aspect = 'aspect-[4/5]', class: className = '' } = Astro.props;
+---
+
+<div
+  class={`relative flex ${aspect} w-full items-center justify-center overflow-hidden rounded-2xl border border-line bg-paper-dim shadow-sm ${className}`}
+>
+  <svg
+    class="absolute inset-0 h-full w-full text-line"
+    preserveAspectRatio="none"
+    viewBox="0 0 400 400"
+    fill="none"
+  >
+    <path d="M0 400L400 0" stroke="currentColor" stroke-width="1" />
+    <path d="M0 0L400 400" stroke="currentColor" stroke-width="1" />
+  </svg>
+  <span class="relative px-4 text-center text-xs tracking-wide text-stone">
+    {label}
+  </span>
+</div>

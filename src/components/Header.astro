@@ -1,0 +1,66 @@
+---
+import { useTranslations, localizedPath, getAltLangPath, type Lang } from '../i18n/ui';
+import { getContent } from '../lib/content';
+import MobileMenu from './islands/MobileMenu';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const content = getContent(lang);
+const altHref = getAltLangPath(Astro.url.pathname, lang);
+
+const navItems = [
+  { href: `${localizedPath(lang, '/')}#about`, label: t.nav.about },
+  { href: `${localizedPath(lang, '/')}#experience`, label: t.nav.experience },
+  { href: `${localizedPath(lang, '/')}#projects`, label: t.nav.projects },
+  { href: `${localizedPath(lang, '/')}#expertise`, label: t.nav.expertise },
+  { href: `${localizedPath(lang, '/')}#contact`, label: t.nav.contact },
+];
+---
+
+<header class="fixed inset-x-0 top-0 z-40 border-b border-line/0 bg-paper/80 backdrop-blur-md transition-colors" data-header>
+  <div class="mx-auto flex max-w-6xl items-center justify-between px-6 py-4 md:px-10">
+    <a href={localizedPath(lang, '/')} class="font-display text-lg tracking-tight">
+      {content.footer.wordmark}
+    </a>
+
+    <nav class="hidden items-center gap-8 md:flex">
+      {navItems.map((item) => (
+        <a href={item.href} class="text-sm text-stone transition-colors hover:text-ink">
+          {item.label}
+        </a>
+      ))}
+      <a
+        href={altHref}
+        class="rounded-full border border-line px-3 py-1 text-xs text-stone transition-colors hover:border-accent hover:text-accent"
+      >
+        {t.langSwitch}
+      </a>
+    </nav>
+
+    <MobileMenu
+      client:load
+      links={navItems}
+      langSwitchHref={altHref}
+      langSwitchLabel={t.langSwitch}
+    />
+  </div>
+</header>
+
+<script>
+  const header = document.querySelector('[data-header]');
+  if (header) {
+    const onScroll = () => {
+      if (window.scrollY > 8) {
+        header.classList.add('border-line', 'shadow-[0_1px_0_0_rgba(0,0,0,0.02)]');
+      } else {
+        header.classList.remove('border-line', 'shadow-[0_1px_0_0_rgba(0,0,0,0.02)]');
+      }
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+  }
+</script>

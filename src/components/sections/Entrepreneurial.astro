@@ -1,0 +1,26 @@
+---
+import { type Lang } from '../../i18n/ui';
+import { getContent } from '../../lib/content';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const content = getContent(lang);
+const j = content.entrepreneurial;
+---
+
+<section class="mx-auto max-w-6xl px-6 py-24 md:px-10 md:py-32">
+  <h2 data-reveal class="font-display text-4xl font-extrabold md:text-5xl">{j.title}</h2>
+  <p data-reveal class="mt-4 max-w-2xl text-balance text-lg italic text-stone">“{j.quote}”</p>
+
+  <div class="mt-12 grid grid-cols-1 gap-8 md:grid-cols-2">
+    {j.ventures.map((v, i) => (
+      <div data-reveal style={`--reveal-delay:${i * 100}ms`} class="surface-card flex flex-col gap-3 p-7">
+        <span class="text-gradient font-display text-4xl font-extrabold">{String(i + 1).padStart(2, '0')}</span>
+        <h3 class="font-display text-xl">{v.title}</h3>
+        <p class="text-ink/80">{v.description}</p>
+      </div>
+    ))}
+  </div>
+
+  <p data-reveal class="mt-10 max-w-2xl text-balance text-stone">{j.note}</p>
+</section>

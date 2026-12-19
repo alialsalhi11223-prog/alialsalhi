@@ -1,0 +1,96 @@
+---
+import '../styles/global.css';
+import { getLangFromUrl, useTranslations, localizedPath } from '../i18n/ui';
+import { getContent } from '../lib/content';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import RevealScript from '../components/RevealScript.astro';
+import ScrollProgress from '../components/islands/ScrollProgress';
+
+interface Props {
+  title?: string;
+  description?: string;
+  ogImage?: string;
+  /** path (without lang prefix) used to build hreflang alternates, e.g. "/projects/my-slug" */
+  altPath?: string;
+}
+
+const lang = getLangFromUrl(Astro.url);
+const dir = lang === 'ar' ? 'rtl' : 'ltr';
+const t = useTranslations(lang);
+const content = getContent(lang);
+
+const { title, description, ogImage, altPath = '' } = Astro.props;
+const pageTitle = title ?? content.meta.siteTitle;
+const pageDescription = description ?? content.meta.siteDescription;
+const pageOgImage = ogImage ?? content.meta.ogImage;
+
+const siteUrl = Astro.site?.toString().replace(/\/$/, '') ?? '';
+const canonical = `${siteUrl}${localizedPath(lang, altPath || '/')}`;
+const arUrl = `${siteUrl}${localizedPath('ar', altPath || '/')}`;
+const enUrl = `${siteUrl}${localizedPath('en', altPath || '/')}`;
+
+const personSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: 'Ali Alsalhi',
+  alternateName: 'علي الصالحي',
+  jobTitle: 'Business Development',
+  worksFor: {
+    '@type': 'Organization',
+    name: 'Muhr Holding',
+  },
+  url: siteUrl,
+};
+---
+
+<!doctype html>
+<html lang={lang} dir={dir}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+    <title>{pageTitle}</title>
+    <meta name="description" content={pageDescription} />
+    <link rel="canonical" href={canonical} />
+    <link rel="alternate" hreflang="ar" href={arUrl} />
+    <link rel="alternate" hreflang="en" href={enUrl} />
+    <link rel="alternate" hreflang="x-default" href={arUrl} />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={pageDescription} />
+    <meta property="og:image" content={`${siteUrl}${pageOgImage}`} />
+    <meta property="og:locale" content={lang === 'ar' ? 'ar_SA' : 'en_US'} />
+    <meta property="og:url" content={canonical} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={pageTitle} />
+    <meta name="twitter:description" content={pageDescription} />
+    <meta name="twitter:image" content={`${siteUrl}${pageOgImage}`} />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <script type="application/ld+json" set:html={JSON.stringify(personSchema)} />
+  </head>
+  <body class="bg-paper text-ink antialiased">
+    <a
+      href="#main"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:start-2 focus:z-[100] focus:bg-ink focus:text-paper focus:px-4 focus:py-2 focus:rounded"
+    >
+      {lang === 'ar' ? 'تخطَّ إلى المحتوى' : 'Skip to content'}
+    </a>
+    <ScrollProgress client:load />
+    <Header lang={lang} />
+    <main id="main">
+      <slot />
+    </main>
+    <Footer lang={lang} />
+    <RevealScript />
+  </body>
+</html>

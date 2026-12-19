@@ -1,0 +1,168 @@
+@import "tailwindcss";
+
+@theme {
+  /* Dark mode: near-black as the primary/dominant color, white text, one calm
+     accent blue (brightened so it still reads clearly on a dark background). */
+  --color-paper: #0a0a0c;
+  --color-paper-dim: #16161a;
+  --color-ink: #f2f2f4;
+  --color-stone: #a3a3ab;
+  --color-stone-light: #6c6c74;
+  --color-accent: #5b8def; /* brightened professional blue for dark backgrounds */
+  --color-accent-dim: #3f6bd1;
+  --color-accent-2: #8b6cf2; /* violet partner color, used only in gradients/glows */
+  --color-line: #2a2a30;
+
+  /* Clean, simple, modern — no calligraphic/heritage styling, per direct feedback. */
+  --font-display-ar: "Cairo", sans-serif;
+  --font-body-ar: "Cairo", sans-serif;
+  --font-display-en: "Inter", "Segoe UI", sans-serif;
+  --font-body-en: "Inter", "Segoe UI", sans-serif;
+}
+
+@layer base {
+  html {
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+    scroll-behavior: smooth;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+
+  :lang(ar) {
+    font-family: var(--font-body-ar);
+  }
+  :lang(en) {
+    font-family: var(--font-body-en);
+  }
+
+  :lang(ar) h1,
+  :lang(ar) h2,
+  :lang(ar) h3,
+  :lang(ar) .font-display {
+    font-family: var(--font-display-ar);
+  }
+  :lang(en) h1,
+  :lang(en) h2,
+  :lang(en) h3,
+  :lang(en) .font-display {
+    font-family: var(--font-display-en);
+  }
+
+  ::selection {
+    background-color: var(--color-accent);
+    color: var(--color-paper);
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  /* Gradient text for big numbers/headline emphasis — gives flat accent color more life. */
+  .text-gradient {
+    background-image: linear-gradient(135deg, var(--color-accent), var(--color-accent-2));
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+  }
+
+  /* Soft blurred gradient "glow orb" — purely decorative, placed behind content. */
+  .glow-orb {
+    position: absolute;
+    border-radius: 9999px;
+    background-image: radial-gradient(circle, var(--color-accent) 0%, var(--color-accent-2) 45%, transparent 72%);
+    filter: blur(80px);
+    opacity: 0.22;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* Faint dot-grid texture for section backgrounds. */
+  .bg-dot-grid {
+    background-image: radial-gradient(var(--color-line) 1px, transparent 1px);
+    background-size: 28px 28px;
+  }
+}
+
+@layer components {
+  [data-reveal] {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.7s ease-out, transform 0.7s ease-out;
+    transition-delay: var(--reveal-delay, 0ms);
+  }
+  [data-reveal].is-visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  [data-reveal="fade"] {
+    transform: none;
+  }
+  [data-reveal="stagger"] > * {
+    opacity: 0;
+    transform: translateY(16px);
+    transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+  }
+  [data-reveal="stagger"].is-visible > * {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  [data-reveal="stagger"].is-visible > *:nth-child(1) { transition-delay: 0ms; }
+  [data-reveal="stagger"].is-visible > *:nth-child(2) { transition-delay: 80ms; }
+  [data-reveal="stagger"].is-visible > *:nth-child(3) { transition-delay: 160ms; }
+  [data-reveal="stagger"].is-visible > *:nth-child(4) { transition-delay: 240ms; }
+  [data-reveal="stagger"].is-visible > *:nth-child(5) { transition-delay: 320ms; }
+  [data-reveal="stagger"].is-visible > *:nth-child(6) { transition-delay: 400ms; }
+
+  /* Reusable soft-SaaS card/button treatment: rounded corners, subtle glow, hover lift.
+     Shadows read poorly on a dark background, so cards lift with a brighter surface +
+     accent-tinted glow instead of a dark drop-shadow. */
+  .surface-card {
+    border-radius: 1rem;
+    border: 1px solid var(--color-line);
+    background-color: var(--color-paper-dim);
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+    transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease, background-color 0.25s ease;
+  }
+  .surface-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 16px 32px -16px rgba(91, 141, 239, 0.35);
+    border-color: var(--color-accent);
+    background-color: #1c1c22;
+  }
+  .btn-primary {
+    border-radius: 0.75rem;
+    background-image: linear-gradient(135deg, var(--color-accent), var(--color-accent-2));
+    background-size: 160% 160%;
+    background-position: 0% 50%;
+    transition: transform 0.25s ease, box-shadow 0.25s ease, background-position 0.4s ease;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+  }
+  .btn-primary:hover {
+    transform: translateY(-2px);
+    background-position: 100% 50%;
+    box-shadow: 0 12px 28px -8px rgba(91, 141, 239, 0.55);
+  }
+  .btn-secondary {
+    border-radius: 0.75rem;
+    transition: transform 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+  }
+  .btn-secondary:hover {
+    transform: translateY(-2px);
+    background-color: var(--color-paper-dim);
+  }
+}

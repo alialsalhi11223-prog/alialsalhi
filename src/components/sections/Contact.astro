@@ -1,0 +1,34 @@
+---
+import { useTranslations, type Lang } from '../../i18n/ui';
+import { getContent } from '../../lib/content';
+import ContactForm from '../islands/ContactForm';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const content = getContent(lang);
+
+// Set this once you create a free Formspree (or similar) form — see HOSTING.md.
+const CONTACT_FORM_ENDPOINT = import.meta.env.PUBLIC_CONTACT_FORM_ENDPOINT ?? '';
+---
+
+<section id="contact" class="scroll-mt-24 relative mx-auto max-w-4xl overflow-hidden px-6 py-24 md:px-10 md:py-32">
+  <div class="glow-orb -z-10 start-1/2 top-0 h-96 w-96 -translate-x-1/2 opacity-20"></div>
+  <h2 data-reveal class="relative font-display text-5xl font-extrabold md:text-6xl">{content.contact.title}</h2>
+
+  {content.social.email && (
+    <a data-reveal href={`mailto:${content.social.email}`} class="relative mt-4 block text-lg text-accent">
+      {content.social.email}
+    </a>
+  )}
+
+  <div data-reveal class="relative mt-10">
+    <ContactForm
+      client:visible
+      lang={lang}
+      inquiryTypes={content.contact.inquiryTypes}
+      labels={t.form}
+      endpoint={CONTACT_FORM_ENDPOINT}
+    />
+  </div>
+</section>

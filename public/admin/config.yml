@@ -1,0 +1,243 @@
+backend:
+  name: git-gateway
+  branch: main
+  # git-gateway works out of the box with Netlify Identity (see HOSTING.md).
+  # If you host elsewhere, switch to:
+  # name: github
+  # repo: your-github-username/alialsalhi
+  # branch: main
+
+# Where media uploaded through the CMS is stored.
+media_folder: "public/images/uploads"
+public_folder: "/images/uploads"
+
+locale: "en"
+
+collections:
+  - name: "site_ar"
+    label: "Arabic Content (المحتوى العربي)"
+    files:
+      - name: "site_ar"
+        label: "Site Content — Arabic"
+        file: "src/content/site.ar.json"
+        fields:
+          - { label: "Hero — Eyebrow", name: "hero.eyebrow", widget: "string" }
+          - { label: "Hero — Headline", name: "hero.headline", widget: "string" }
+          - { label: "Hero — Primary Button", name: "hero.ctaPrimary", widget: "string" }
+          - { label: "Hero — Secondary Button", name: "hero.ctaSecondary", widget: "string" }
+
+          - { label: "About — Title", name: "about.title", widget: "string" }
+          - label: "About — Paragraphs"
+            name: "about.paragraphs"
+            widget: "list"
+            field: { label: "Paragraph", name: "paragraph", widget: "text" }
+
+          - { label: "Experience — Company", name: "experience.company", widget: "string" }
+          - { label: "Experience — Start date (leave empty to hide)", name: "experience.startDate", widget: "string", required: false }
+          - label: "Experience — Tasks"
+            name: "experience.tasks"
+            widget: "list"
+            field: { label: "Task", name: "task", widget: "string" }
+
+          - label: "Entrepreneurial Journey — Ventures"
+            name: "entrepreneurial.ventures"
+            widget: "list"
+            fields:
+              - { label: "Title", name: "title", widget: "string" }
+              - { label: "Description", name: "description", widget: "text" }
+          - { label: "Entrepreneurial Journey — Closing note", name: "entrepreneurial.note", widget: "text" }
+
+          - label: "Selected Projects"
+            name: "projects.items"
+            widget: "list"
+            summary: "{{fields.name}} — {{fields.published}}"
+            fields:
+              - { label: "Slug (no spaces)", name: "slug", widget: "string" }
+              - { label: "Published?", name: "published", widget: "boolean", default: false }
+              - { label: "Category", name: "category", widget: "string" }
+              - { label: "Name", name: "name", widget: "string" }
+              - { label: "Summary", name: "summary", widget: "text" }
+              - { label: "The Challenge", name: "challenge", widget: "text", required: false }
+              - { label: "My Role", name: "role", widget: "text", required: false }
+              - label: "Methodology"
+                name: "methodology"
+                widget: "list"
+                field: { label: "Step", name: "step", widget: "string" }
+              - { label: "Outcome", name: "outcome", widget: "text", required: false }
+              - { label: "Status label", name: "status", widget: "string" }
+              - { label: "Lessons learned", name: "lessons", widget: "text", required: false }
+
+          - label: "Areas of Expertise"
+            name: "expertise.items"
+            widget: "list"
+            fields:
+              - { label: "Number", name: "number", widget: "string" }
+              - { label: "Name", name: "name", widget: "string" }
+              - { label: "Description", name: "description", widget: "text" }
+
+          - label: "How I Can Help"
+            name: "howICanHelp"
+            widget: "object"
+            fields:
+              - { label: "Show this section?", name: "enabled", widget: "boolean" }
+              - { label: "Enable pricing/purchase later?", name: "pricingEnabled", widget: "boolean" }
+              - { label: "Title", name: "title", widget: "string" }
+              - label: "Audience"
+                name: "audience"
+                widget: "list"
+                field: { label: "Item", name: "item", widget: "string" }
+              - label: "Support areas"
+                name: "support"
+                widget: "list"
+                field: { label: "Item", name: "item", widget: "string" }
+
+          - label: "My Approach — Steps"
+            name: "approach.steps"
+            widget: "list"
+            fields:
+              - { label: "Number", name: "number", widget: "string" }
+              - { label: "Name", name: "name", widget: "string" }
+              - { label: "Description", name: "description", widget: "text" }
+
+          - label: "Insights & Content"
+            name: "insights"
+            widget: "object"
+            fields:
+              - { label: "Show this section? (turns on automatically once a post is added)", name: "enabled", widget: "boolean" }
+              - { label: "Title", name: "title", widget: "string" }
+              - label: "Posts"
+                name: "posts"
+                widget: "list"
+                required: false
+                fields:
+                  - { label: "Title", name: "title", widget: "string" }
+                  - { label: "Summary", name: "summary", widget: "text" }
+
+          - label: "Contact"
+            name: "contact"
+            widget: "object"
+            fields:
+              - { label: "Title", name: "title", widget: "string" }
+              - label: "Inquiry types"
+                name: "inquiryTypes"
+                widget: "list"
+                field: { label: "Type", name: "type", widget: "string" }
+
+          - label: "Social links"
+            name: "social"
+            widget: "object"
+            fields:
+              - { label: "Email", name: "email", widget: "string", required: false }
+              - { label: "LinkedIn URL", name: "linkedin", widget: "string", required: false }
+              - { label: "TikTok URL", name: "tiktok", widget: "string", required: false }
+              - { label: "Instagram URL", name: "instagram", widget: "string", required: false }
+              - { label: "WhatsApp link", name: "whatsapp", widget: "string", required: false }
+
+  - name: "site_en"
+    label: "English Content"
+    files:
+      - name: "site_en"
+        label: "Site Content — English"
+        file: "src/content/site.en.json"
+        fields:
+          - { label: "Hero — Eyebrow", name: "hero.eyebrow", widget: "string" }
+          - { label: "Hero — Headline", name: "hero.headline", widget: "string" }
+          - { label: "Hero — Primary Button", name: "hero.ctaPrimary", widget: "string" }
+          - { label: "Hero — Secondary Button", name: "hero.ctaSecondary", widget: "string" }
+
+          - { label: "About — Title", name: "about.title", widget: "string" }
+          - label: "About — Paragraphs"
+            name: "about.paragraphs"
+            widget: "list"
+            field: { label: "Paragraph", name: "paragraph", widget: "text" }
+
+          - { label: "Experience — Company", name: "experience.company", widget: "string" }
+          - { label: "Experience — Start date (leave empty to hide)", name: "experience.startDate", widget: "string", required: false }
+          - label: "Experience — Tasks"
+            name: "experience.tasks"
+            widget: "list"
+            field: { label: "Task", name: "task", widget: "string" }
+
+          - label: "Entrepreneurial Journey — Ventures"
+            name: "entrepreneurial.ventures"
+            widget: "list"
+            fields:
+              - { label: "Title", name: "title", widget: "string" }
+              - { label: "Description", name: "description", widget: "text" }
+          - { label: "Entrepreneurial Journey — Closing note", name: "entrepreneurial.note", widget: "text" }
+
+          - label: "Selected Projects"
+            name: "projects.items"
+            widget: "list"
+            summary: "{{fields.name}} — {{fields.published}}"
+            fields:
+              - { label: "Slug (must match the Arabic entry's slug)", name: "slug", widget: "string" }
+              - { label: "Published?", name: "published", widget: "boolean", default: false }
+              - { label: "Category", name: "category", widget: "string" }
+              - { label: "Name", name: "name", widget: "string" }
+              - { label: "Summary", name: "summary", widget: "text" }
+              - { label: "The Challenge", name: "challenge", widget: "text", required: false }
+              - { label: "My Role", name: "role", widget: "text", required: false }
+              - label: "Methodology"
+                name: "methodology"
+                widget: "list"
+                field: { label: "Step", name: "step", widget: "string" }
+              - { label: "Outcome", name: "outcome", widget: "text", required: false }
+              - { label: "Status label", name: "status", widget: "string" }
+              - { label: "Lessons learned", name: "lessons", widget: "text", required: false }
+
+          - label: "Areas of Expertise"
+            name: "expertise.items"
+            widget: "list"
+            fields:
+              - { label: "Number", name: "number", widget: "string" }
+              - { label: "Name", name: "name", widget: "string" }
+              - { label: "Description", name: "description", widget: "text" }
+
+          - label: "How I Can Help"
+            name: "howICanHelp"
+            widget: "object"
+            fields:
+              - { label: "Show this section?", name: "enabled", widget: "boolean" }
+              - { label: "Enable pricing/purchase later?", name: "pricingEnabled", widget: "boolean" }
+              - { label: "Title", name: "title", widget: "string" }
+              - label: "Audience"
+                name: "audience"
+                widget: "list"
+                field: { label: "Item", name: "item", widget: "string" }
+              - label: "Support areas"
+                name: "support"
+                widget: "list"
+                field: { label: "Item", name: "item", widget: "string" }
+
+          - label: "My Approach — Steps"
+            name: "approach.steps"
+            widget: "list"
+            fields:
+              - { label: "Number", name: "number", widget: "string" }
+              - { label: "Name", name: "name", widget: "string" }
+              - { label: "Description", name: "description", widget: "text" }
+
+          - label: "Insights & Content"
+            name: "insights"
+            widget: "object"
+            fields:
+              - { label: "Show this section? (turns on automatically once a post is added)", name: "enabled", widget: "boolean" }
+              - { label: "Title", name: "title", widget: "string" }
+              - label: "Posts"
+                name: "posts"
+                widget: "list"
+                required: false
+                fields:
+                  - { label: "Title", name: "title", widget: "string" }
+                  - { label: "Summary", name: "summary", widget: "text" }
+
+          - label: "Contact"
+            name: "contact"
+            widget: "object"
+            fields:
+              - { label: "Title", name: "title", widget: "string" }
+              - label: "Inquiry types"
+                name: "inquiryTypes"
+                widget: "list"
+                field: { label: "Type", name: "type", widget: "string" }
